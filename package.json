@@ -1,0 +1,1 @@
+{"name":"hums-sherlock","version":"1.0.0","private":true,"type":"module","scripts":{"test":"node --test data.test.js"},"description":"Independent synthetic civil equipment monitoring demo"}

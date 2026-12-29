@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assets,events,summary,searchAssets,eventList,periodSeries,csv} from './data.js';
+test('unique identifiers and eight sample devices',()=>{assert.equal(assets.length,8);assert.equal(new Set(assets.map(a=>a.id)).size,8)});
+test('summary aggregates correctly',()=>assert.deepEqual(summary(),{count:8,average:85,normal:5,watch:2,attention:1,usage:71}));
+test('accent-insensitive search',()=>assert.equal(searchAssets('refroidissement')[0].id,'EQ-004'));
+test('search combines with status',()=>{assert.equal(searchAssets('atelier','watch').length,2);assert.equal(searchAssets('atelier','normal').length,0)});
+test('unknown query returns nothing',()=>assert.equal(searchAssets('nonexistent').length,0));
+test('event acknowledgement filtering',()=>{const read=new Set([events[0].id]);assert.equal(eventList(read,'read').length,1);assert.equal(eventList(read,'open').length,3);assert.equal(eventList(read).length,4)});
+test('period series support the three views',()=>{for(const p of [24,7,30]){assert.equal(periodSeries(p).length,7);assert.equal(periodSeries(p).at(-1),summary().average)}});
+test('CSV includes header and every device',()=>{const out=csv();assert.equal(out.split('\r\n').length,9);assert.ok(out.includes('"EQ-004"'));assert.ok(out.includes('"Indice fictif"'))});
