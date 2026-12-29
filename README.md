@@ -1,43 +1,26 @@
-# Sherlock HUMS · Observatory
+# HUMS Sherlock — visual portfolio demonstration
 
-[**Ouvrir la démonstration**](https://fantemis.github.io/HUMS-sherlock/)
+[Open the public demonstration](https://fantemis.github.io/HUMS-sherlock/)
 
-Application web indépendante de démonstration de suivi d'état et d'utilisation d'équipements **industriels civils fictifs**. Cet exemple a été conçu de zéro : il ne contient ni code, ni données, ni documents de l'ancien projet professionnel, et ne lui est pas affilié.
+Independent **civil, non-operational** visual recreation of the historical interface, with the owner's explicit permission to reproduce its visual design. The blue palette, split alarm/status layout, tabs, rounded summary cards, progressive bars and decorative globe follow the original visual references. Company branding is omitted. All examples are invented; no original employer source, production data, coordinates, system configuration, backend or algorithms are included. The prediction tab displays fixed fictional examples, not model results. The globe is decorative.
 
-## Fonctionnalités
+## Run locally
 
-- Vue d'ensemble du parc de huit équipements fictifs, avec indicateurs agrégés et graphiques sur trois périodes.
-- Inventaire filtrable par état, recherche textuelle et fiches détaillées avec un historique synthétique.
-- Journal des événements simulés, acquittement local et réinitialisation du scénario.
-- Rapport CSV à télécharger, interface responsive et navigation au clavier.
-
-Les données sont entièrement synthétiques, déterministes et utilisées exclusivement pour illustrer l'interface. Les indices ne résultent pas d'un modèle de diagnostic, ne constituent pas une recommandation de maintenance et ne doivent pas servir à surveiller ou piloter des équipements réels. Aucune télémétrie, authentification, intégration industrielle ou donnée utilisateur n'est collectée. Les acquittements sont réinitialisés à chaque rechargement.
-
-## Architecture
-
-HTML sémantique, CSS responsive et modules JavaScript natifs, sans dépendance d'exécution. La couche de données synthétiques est isolée de l'interface et testable. La démonstration statique s'exécute dans le navigateur sans serveur backend ni base de données.
-
-## Lancer localement
-
-```bash
-python3 -m http.server 8000
-# ouvrir http://localhost:8000
+```sh
+python -m http.server 8080
 ```
 
-Tests de la couche de données (Node.js 22+):
+Open http://localhost:8080. No external API or credentials required.
 
-```bash
-node --test data.test.js
-```
+## Tests
 
-Tests de parcours navigateur (Python avec Playwright, Chromium disponible):
-
-```bash
+```sh
+npm test
 pip install playwright
 python -m playwright install chromium
 python e2e.py
 ```
 
-## Déploiement
+GitHub Actions runs the unit and browser tests. Site hosted by GitHub Pages.
 
-GitHub Pages depuis la branche `main` (racine).
+Earth photograph: [NASA Earth Observatory, Blue Marble 2002](https://science.nasa.gov/resource/blue-marble-2002/). NASA public educational image; no implied affiliation.
