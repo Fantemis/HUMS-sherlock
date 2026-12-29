@@ -1,4 +1,4 @@
-import {listFor,summary} from './data.js';
+import {listFor,summary} from './data.js?v=2';
 const $=id=>document.getElementById(id);
 let tab='detection', selected=new Set();
 const icon=(kind)=>kind==='Stations'?'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 18 Q43 49 51 18 Q37 46 13 18Z M32 35v19M23 54h18M32 25l12-12M41 11l5 5"/></svg>':'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5"><g transform="rotate(-35 32 32)"><rect x="25" y="21" width="14" height="22" rx="3"/><path d="M6 22h15v20H6zM43 22h15v20H43zM21 32h4M39 32h4M13 22v20M50 22v20M6 32h15M43 32h15M32 21v-8M28 13h8"/></g></svg>';
